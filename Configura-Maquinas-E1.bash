@@ -265,9 +265,9 @@ if [ "$1" = "t" ] || [ "$1" = "E1-R-INT" ]; then
 		--password ${CONTRASINAL} \
 		run  --exe "/bin/hostname" |  tr -d '\r\n')
 
- 	if [ "${NOME}" = "${MAQUINA}" ]; then 
-		echo A máquina xa foi configurada previamente.
-	else 
+ #	if [ "${NOME}" = "${MAQUINA}" ]; then 
+#		echo A máquina xa foi configurada previamente.
+#	else 
 
 		sed "s/CAMBIAME/${MAQUINA}/g" files/hosts > /tmp/hosts-${MAQUINA}
 		vboxmanage guestcontrol ${MAQUINA} \
@@ -295,22 +295,36 @@ if [ "$1" = "t" ] || [ "$1" = "E1-R-INT" ]; then
 			--password ${CONTRASINAL} \
 			copyto /tmp/interfaces-${MAQUINA} /etc/network/interfaces
 		
-		sed "s/DNS/${DNSINT}/g" files/E1-R-INT/resolv.conf > /tmp/resolv.conf-${MAQUINA}	
 		vboxmanage guestcontrol ${MAQUINA} \
 			--username ${USUARIO} \
 			--password ${CONTRASINAL} \
-			copyto /tmp/resolv.conf-${MAQUINA} /etc/resolv.conf
+			run --exe "/usr/bin/systemctl" -- stop networking
+
+
+		sed "s/DNS/${DNSINT}/g" files/E1-R-INT/resolv.conf > /tmp/resolv.conf-${MAQUINA}
+
+		if vboxmanage guestcontrol ${MAQUINA} \
+			--username ${USUARIO} \
+			--password ${CONTRASINAL} \
+			copyto /tmp/resolv.conf-${MAQUINA} /etc/resolv.conf; then
+				echo "Cambiado o DNS"
+		else
+			echo "Erro cambiando o DNS"
+		fi
 
 
 
-		cp files/E1-R-INT/sysctl.conf /tmp
+		# cp files/E1-R-INT/sysctl.conf /tmp
+		# vboxmanage guestcontrol ${MAQUINA} \
+		# 	--username ${USUARIO} \
+		# 	--password ${CONTRASINAL} \
+		# 	copyto /tmp/sysctl.conf /etc/sysctl.conf
+		echo "net.ipv4.ip_forward=1" > /tmp/enable-forwarding.conf
+		
 		vboxmanage guestcontrol ${MAQUINA} \
 			--username ${USUARIO} \
 			--password ${CONTRASINAL} \
-			copyto /tmp/sysctl.conf /etc/sysctl.conf
-
-
-
+			copyto /tmp/enable-forwarding.conf /etc/sysctl.d/
 
 
 		sed "s/IPPUBLICA/${IPPUBLICA}/g" files/E1-R-INT/nftables.conf | \
@@ -330,4 +344,4 @@ if [ "$1" = "t" ] || [ "$1" = "E1-R-INT" ]; then
 	fi	
 	vboxmanage controlvm ${MAQUINA} acpipowerbutton	
 
-fi
+#fi
