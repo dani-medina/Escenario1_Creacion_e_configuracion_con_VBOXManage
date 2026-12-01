@@ -1,0 +1,7 @@
+#E1-R-INT
+USUARIORINT="root"
+CONTRASINALRINT="renaido"
+
+PLANTILLAROUTER='Debian 13 Server - Plantilla'
+NOMEROUTER="E1-R-INT"
+IPINT="10.1.0.1"
