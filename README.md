@@ -130,4 +130,4 @@ O script 05 recibe un parámetro obrigatorio:
 
 ## Licenza
 
-Engade aquí a licenza do proxecto (por exemplo MIT ou GPL-3.0).
+GPL-3.0 license
