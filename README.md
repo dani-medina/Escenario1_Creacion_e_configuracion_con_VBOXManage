@@ -4,7 +4,7 @@ Conxunto de scripts en **bash** que despregan de forma automática o escenario *
 
 ## Topoloxía
 
-![Esquema do escenario E1](E1_-_Xilgaro_-_LAN.jpg)
+![Esquema do escenario E1](https://github.com/dani-medina/Escenario1_Creacion_e_configuracion_con_VBOXManage/blob/main/E1%20-%20Xilgaro%20-%20LAN.jpg?raw=true)
 
 | Elemento | Detalle |
 |---|---|
